@@ -1,0 +1,6 @@
+{
+  "name": "AirNest",
+  "description": "GenAI Clean-Air Companion for Winter Smog",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
