@@ -16,6 +16,8 @@ import { ImpactTab } from "./components/ImpactTab";
 import { ReportTab } from "./components/ReportTab";
 import { TodayTab } from "./components/TodayTab";
 import { AirNestLogo } from "./components/AirNestLogo";
+import { OfflineIndicator } from "./components/OfflineIndicator";
+import { PWAInstallButton } from "./components/PWAInstallButton";
 import { DEFAULT_PROFILE } from "./lib/airEngine";
 import {
   AiLanguage,
@@ -247,24 +249,27 @@ export default function App() {
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-xl mini-inset text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {theme === "light" ? (
-              <>
-                <Moon className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
-                <span>Polar dark</span>
-              </>
-            ) : (
-              <>
-                <Sun className="w-3.5 h-3.5 text-sky-300" aria-hidden="true" />
-                <span>Frost light</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
+            <button
+              type="button"
+              onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              className="min-h-[40px] px-3 py-1.5 rounded-xl mini-inset text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {theme === "light" ? (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
+                  <span className="hidden sm:inline">Polar dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-sky-300" aria-hidden="true" />
+                  <span className="hidden sm:inline">Frost light</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -357,6 +362,8 @@ export default function App() {
           })}
         </div>
       </nav>
+
+      <OfflineIndicator />
     </div>
   );
 }

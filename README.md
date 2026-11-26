@@ -27,6 +27,7 @@ AirNest helps families and communities handle severe winter smog and urban air p
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4, Lucide icons (`Plus Jakarta Sans`, `DM Sans`, `JetBrains Mono`)
+- **PWA & Offline:** `vite-plugin-pwa` Web App Manifest, Workbox service worker precaching, in-app install button (Chromium + iOS Safari guide), and offline status indicator
 - **Backend:** Express (`server.ts`) with Vite dev middleware and `@google/genai`
 - **Weather:** Open-Meteo Forecast & Geocoding APIs (no API key required)
 - **Persistence:** Browser `localStorage` for user profile, baseline AQI, theme (`light` / `dark`), and health check-ins
